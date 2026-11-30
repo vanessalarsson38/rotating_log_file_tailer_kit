@@ -21,3 +21,10 @@ The trade-off is that lines written to the old file between the rename and the r
 ## Awkward edge
 
 When a file is rotated and the new file is initially empty, the first `read()` after rotation returns `[]` rather than the tail of the old file. That is intentional: the tailer reports the state of the file currently at `path`.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
