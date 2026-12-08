@@ -1,6 +1,6 @@
 [project]
 name = "rotating-log-file-tailer-kit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reads the tail of a log file that is being written to or rotated."
 requires-python = ">=3.10"
 dependencies = []
